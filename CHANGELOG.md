@@ -4,6 +4,26 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
+## v2.2.19 (October 3, 2026)
+
+This update adds combined brightness control and improves dimming compatibility and display recovery.
+
+### New
+
+- Added optional Hardware + software dimming for compatible displays, combining both into one brightness slider with a snap point at the hardware minimum.
+- Added per-display options to pause software brightness, contrast and temperature adjustments while keeping enabled and available hardware brightness controls usable.
+
+### Improved
+
+- Improved software dimming recovery after display changes and when turning Night light off.
+- Clearer guidance for Enhanced software dimming, while preserving previous dimming levels when upgrading.
+- General usability and reliability improvements.
+
+### Fixed
+
+- Fixed DDC/CI and WMI recovery cases that could apply outdated brightness values.
+- Fixed a dimming hint that could remain open after clicking its buttons.
+
 ## v2.2.18 (November 20, 2026)
 
 This update improves reliability and display settings.
