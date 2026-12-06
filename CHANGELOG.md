@@ -4,7 +4,7 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
-## v2.2.19 (October 3, 2026)
+## v2.2.19 (December 3, 2026)
 
 This update adds combined brightness control and improves dimming compatibility and display recovery.
 
