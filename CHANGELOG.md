@@ -4,7 +4,7 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
-## v2.2.20 (October 8, 2026)
+## v2.2.20 (December 8, 2026)
 
 This update improves automation reliability and combined dimming.
 
