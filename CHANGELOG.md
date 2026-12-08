@@ -4,6 +4,24 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
+## v2.2.20 (October 8, 2026)
+
+This update improves automation reliability and combined dimming.
+
+### New
+
+- Added clearer help and earlier hints for Extra software dimming protection.
+
+### Improved
+
+- Improved Hardware + software dimming responsiveness on laptops.
+
+### Fixed
+
+- Fixed monitor brightness readings unexpectedly pausing automation or changing its restoration level.
+- Fixed older dimming-mode changes overriding newer brightness adjustments.
+- Fixed an issue that could prevent software adjustments from resuming.
+
 ## v2.2.19 (December 3, 2026)
 
 This update adds combined brightness control and improves dimming compatibility and display recovery.
