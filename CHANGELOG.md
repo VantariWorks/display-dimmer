@@ -4,6 +4,24 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
+## v2.2.21 (December 19, 2026)
+
+This release brings in-app updates, more reliable startup, and better software dimming recovery when displays wake.
+
+### New
+
+- Install Microsoft Store updates directly from Display Dimmer. The app reopens automatically after installation.
+- Postpone update reminders or turn them off for a specific version.
+
+### Improved
+
+- Software dimming recovers more reliably when your screen wakes, including in Hardware + software mode.
+- Brightness transitions are smoother in Hardware + software mode.
+
+### Fixed
+
+- Fixed an issue that could cause Display Dimmer to load incomplete settings after an interrupted save.
+
 ## v2.2.20 (December 8, 2026)
 
 This update improves automation reliability and combined dimming.
