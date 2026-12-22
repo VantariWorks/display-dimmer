@@ -2,7 +2,7 @@
 
 **Official GitHub repository for Display Dimmer by Vantari Works.**
 
-Display Dimmer is a Windows 10 and Windows 11 app for controlling monitor brightness and contrast across single-monitor and multi-monitor setups. It uses DDC/CI hardware controls where supported and can fall back to software dimming when hardware brightness control is unavailable or unreliable.
+Display Dimmer lets you adjust brightness and contrast on Windows 10 and Windows 11. It can change a display’s hardware brightness directly through DDC/CI or WMI, or dim the image using GPU gamma. **Display Dimmer for Windows does not use a translucent desktop overlay to dim the screen.**
 
 [Official website](https://displaydimmer.com/) · [Microsoft Store](https://apps.microsoft.com/detail/9NBWHFCLN6CM?cid=github) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) · [Local Automation](local-automation/README.md) · [Support](https://displaydimmer.com/support)
 
@@ -10,19 +10,19 @@ Display Dimmer is a Windows 10 and Windows 11 app for controlling monitor bright
 
 ## Windows Monitor Brightness Control
 
-Display Dimmer provides convenient brightness and contrast controls for external monitors directly from Windows. It is designed for desktop PCs, laptops with external displays, docking stations, and other multi-monitor setups.
+Use the same brightness slider for a laptop screen and an external monitor, even when they use different dimming methods. You can choose the method for each screen in **Settings → Displays**.
 
 ### Features
 
-- Adjust brightness and contrast for external monitors
+- Adjust brightness and contrast for built-in screens and external monitors
 - Control individual displays or all displays together
 - Preserve relative brightness levels when adjusting all displays
-- Use DDC/CI hardware brightness control where supported
-- Use software dimming when hardware control is unavailable or unreliable
-- Adjust software contrast and preview color temperature for 30 minutes a day; Pro unlocks unlimited temperature control
+- Control hardware brightness on compatible external monitors (DDC/CI) and built-in screens (WMI)
+- Use software dimming on its own or combine it with hardware brightness
+- Preview color temperature for 30 minutes a day with Free or use it without a time limit with Pro
 - Enable or disable DDC/CI separately for each display
-- Create scheduled brightness rules
-- Create app-based and fullscreen app rules
+- Schedule brightness changes and create app-specific or fullscreen rules
+- Dim screens automatically after a period of inactivity
 - See which automated levels a manual change has paused, and resume saved schedules or app rules from the main window or Settings
 - Browse compact schedule, app-rule, and hotkey cards that expand for editing
 - Save brightness, contrast, and temperature combinations as Pro presets
@@ -38,11 +38,12 @@ Display Dimmer provides convenient brightness and contrast controls for external
 
 ## DDC/CI and Software Dimming
 
-Display Dimmer supports DDC/CI monitor control where available. DDC/CI allows Windows software to adjust a monitor's hardware brightness directly; Display Dimmer's normal contrast control is software-based.
+- **External monitors.** DDC/CI lets Display Dimmer adjust the same brightness setting you change with the monitor’s buttons. You may need to enable DDC/CI in the monitor’s menu. Docks, adapters and KVM switches can affect support.
+- **Built-in screens.** On supported laptops, Display Dimmer uses Windows Management Instrumentation (WMI) to adjust the panel’s hardware brightness.
+- **Software dimming.** When hardware control is unavailable, disabled or unreliable, Display Dimmer can adjust the GPU gamma ramp. This darkens the image sent to the display while leaving its hardware brightness setting unchanged. HDR, graphics drivers and other color tools can affect the result.
+- **Hardware + software.** This optional mode uses hardware brightness first. Once the display reaches its lowest hardware setting, moving the slider lower adds gamma dimming.
 
-DDC/CI support depends on the monitor, cable, dock, adapter, GPU, and display configuration. Some monitors require DDC/CI to be enabled in the monitor's built-in menu, while some displays do not support hardware brightness control at all.
-
-When DDC/CI is unavailable, disabled, unsupported, or unreliable for a specific display, Display Dimmer can use software dimming instead. DDC/CI can also be enabled or disabled separately for each monitor.
+The standard Contrast slider adjusts the image in software. See [DDC/CI vs. gamma dimming](https://displaydimmer.com/ddc-vs-gamma) for setup instructions and examples.
 
 ## Brightness Automation
 
@@ -76,8 +77,7 @@ does not require a running app or enable Local automation. See
 
 ## Display Dimmer Pro
 
-Display Dimmer includes core monitor brightness control, one All Displays
-schedule, one All Displays app rule, and two All Displays hotkeys for free.
+The free edition includes hardware and software brightness control and contrast adjustments. For **All displays**, it also includes idle dimming, [one schedule](https://displaydimmer.com/schedules), [one app rule](https://displaydimmer.com/app-rules) and two global hotkeys.
 
 Display Dimmer Pro is an optional one-time upgrade that unlocks:
 
