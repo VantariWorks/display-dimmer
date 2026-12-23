@@ -4,7 +4,7 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
-## v2.2.21 (December 19, 2026)
+## v2.2.21 (December 18, 2026)
 
 This release brings in-app updates, more reliable startup, and better software dimming recovery when displays wake.
 
