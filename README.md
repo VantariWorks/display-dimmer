@@ -2,7 +2,7 @@
 
 **Official GitHub repository for Display Dimmer by Vantari Works.**
 
-Display Dimmer lets you adjust brightness and contrast on Windows 10 and Windows 11. It can change a display’s hardware brightness directly through DDC/CI or WMI, or dim the image using GPU gamma. **Display Dimmer for Windows does not use a translucent desktop overlay to dim the screen.**
+Display Dimmer lets you adjust brightness and contrast on Windows 10 and Windows 11. It can change a display’s hardware brightness directly through DDC/CI or WMI, or dim the image using GPU gamma. **Display Dimmer does not use a translucent desktop overlay to dim the screen.**
 
 [Official website](https://displaydimmer.com/) · [Microsoft Store](https://apps.microsoft.com/detail/9NBWHFCLN6CM?cid=github) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) · [Local Automation](local-automation/README.md) · [Support](https://displaydimmer.com/support)
 
