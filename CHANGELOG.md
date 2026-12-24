@@ -4,6 +4,25 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
+## v2.2.22 (December 24, 2026)
+
+This update expands trigger controls, refreshes the app icon and Settings, and improves dimming across displays.
+
+### New
+
+- Set contrast and color temperature for Idle, Windows lock, Battery power, and Low battery triggers. Leave either setting unchecked to keep it unchanged.
+
+### Improved
+
+- Sliders move smoothly when you click the track, reset levels, apply a preset, or let automation adjust your displays.
+- Refreshed the app icon, Settings switches, and dialogs. The icon stays sharper in the system tray and window headers at different display scales.
+- Hardware + software dimming restores software brightness levels more reliably after your screen wakes.
+
+### Fixed
+
+- Fixed an issue that could carry a manual contrast adjustment into the next scheduled period or lose it as an app rule ended.
+- Reduced delays when closing Display Dimmer with HDR active.
+
 ## v2.2.21 (December 18, 2026)
 
 This release brings in-app updates, more reliable startup, and better software dimming recovery when displays wake.
