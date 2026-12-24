@@ -16,7 +16,6 @@ This update expands trigger controls, refreshes the app icon and Settings, and i
 
 - Sliders move smoothly when you click the track, reset levels, apply a preset, or let automation adjust your displays.
 - Refreshed the app icon, Settings switches, and dialogs. The icon stays sharper in the system tray and window headers at different display scales.
-- Hardware + software dimming restores software brightness levels more reliably after your screen wakes.
 
 ### Fixed
 
