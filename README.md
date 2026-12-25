@@ -133,7 +133,7 @@ restoring an affected key. Use the same key to restore your purchase.
 
 ## Install Display Dimmer
 
-- **Windows** · [Get Display Dimmer from the Microsoft Store](https://apps.microsoft.com/detail/9NBWHFCLN6CM?cid=github) (product ID `9NBWHFCLN6CM`). [GitHub releases](https://github.com/VantariWorks/display-dimmer/releases) · [Windows changelog](CHANGELOG.md)
+- **Windows** · [Get Display Dimmer from the Microsoft Store](https://apps.microsoft.com/detail/9NBWHFCLN6CM?cid=github) (product ID `9NBWHFCLN6CM`). [GitHub releases](https://github.com/VantariWorks/display-dimmer/releases) · [Windows changelog](CHANGELOG-WINDOWS.md)
 - **Mac** · [Download and install Display Dimmer for Mac](https://displaydimmer.com/install-mac). [Mac changelog](https://displaydimmer.com/mac/changelog)
 
 ## Support and Compatibility Help
