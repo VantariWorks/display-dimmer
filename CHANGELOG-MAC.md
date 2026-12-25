@@ -1,6 +1,6 @@
 # Changelog
 
-Display Dimmer for Mac · [Download for Mac](https://displaydimmer.com/install-mac) · [Windows changelog](CHANGELOG.md)
+Display Dimmer for Mac · [Download for Mac](https://displaydimmer.com/install-mac) · [Windows changelog](CHANGELOG-WINDOWS.md)
 
 ## v1.0.2 (December 22, 2026)
 
