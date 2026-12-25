@@ -7,7 +7,24 @@ Display Dimmer by Vantari Works lets you adjust brightness and contrast for free
 | Windows 10 and 11 | macOS 14 or later · Apple silicon and Intel |
 | <sub>[![Reported Windows installs](https://badges.displaydimmer.com/windows/reported-installs.svg)](https://displaydimmer.com/privacy)</sub> | <sub>[![Reported Mac installs](https://badges.displaydimmer.com/mac/reported-installs.svg)](https://displaydimmer.com/privacy-mac)</sub> |
 | <a href="https://displaydimmer.com/"><img src="docs/images/windows-main.webp" alt="Display Dimmer for Windows controlling one external monitor" width="400"></a> | <a href="https://displaydimmer.com/mac"><img src="docs/images/mac-main.png" alt="Display Dimmer for Mac adjusting two displays together" width="400"></a> |
-| [Windows features](https://displaydimmer.com/) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) | [Mac features](https://displaydimmer.com/mac) · [Homebrew](#get-started-on-mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
+| [Windows features](https://displaydimmer.com/) · [Release notes](https://displaydimmer.com/changelog) | [Mac features](https://displaydimmer.com/mac) · [Homebrew](#get-started-on-mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
+
+<details>
+<summary>See Settings on Windows and Mac</summary>
+
+### Windows
+
+Set brightness, contrast and color temperature for a specific app. Here, Chrome uses 55% brightness on the external monitor.
+
+![Windows Settings with the Chrome app rule expanded for one display](docs/images/windows-settings.webp)
+
+### Mac
+
+Choose which settings each app controls. Here, Visual Studio Code changes brightness while leaving contrast and color temperature alone.
+
+![Mac Settings with a brightness-only rule for Visual Studio Code on all displays](docs/images/mac-settings.png)
+
+</details>
 
 Display Dimmer can change a compatible monitor’s hardware brightness directly through **DDC/CI**. If the screen is still too bright at its lowest setting, you can use software dimming to go lower on supported displays.
 
@@ -161,10 +178,10 @@ restoring an affected key. Use the same key to restore your purchase.
 - Hardware brightness depends on your monitor and connection. The standard contrast slider adjusts the image in software. Advanced raw VCP controls on Windows also depend on the monitor and connection.
 - Software dimming is available when hardware brightness control is unavailable or unreliable.
 
-[Windows privacy policy](https://displaydimmer.com/privacy) · [Mac privacy policy](https://displaydimmer.com/privacy-mac) · [Windows privacy document](PRIVACY.md)
+[Windows privacy policy](https://displaydimmer.com/privacy) · [Mac privacy policy](https://displaydimmer.com/privacy-mac) · [Privacy summary](PRIVACY.md)
 
 ## Repository Purpose
 
-Vantari Works maintains this repository for Windows and Mac support, Windows release notes, local automation documentation and examples. [Mac release notes](https://displaydimmer.com/mac/changelog) are available on the official website.
+Vantari Works maintains this repository for Windows and Mac support, release notes, local automation documentation and examples. [Mac release notes](https://displaydimmer.com/mac/changelog) are available on the official website.
 
 The Display Dimmer application source code is not currently published in this repository.
