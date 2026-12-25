@@ -8,6 +8,12 @@ Display Dimmer by Vantari Works lets you adjust brightness and contrast for free
 | <a href="https://displaydimmer.com/"><img src="docs/images/windows-main.webp" alt="Display Dimmer for Windows controlling one external monitor" width="400"></a> | <a href="https://displaydimmer.com/mac"><img src="docs/images/mac-main.png" alt="Display Dimmer for Mac adjusting two displays together" width="400"></a> |
 | [Windows features](https://displaydimmer.com/) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) | [Mac features](https://displaydimmer.com/mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
 
+**Install Display Dimmer for Mac with [Homebrew](https://github.com/VantariWorks/homebrew-tap)**
+
+```sh
+brew install --cask vantariworks/tap/display-dimmer
+```
+
 Display Dimmer can change a compatible monitor’s hardware brightness directly through **DDC/CI**. If the screen is still too bright at its lowest setting, you can use software dimming to go lower on supported displays.
 
 [Mac guides](https://displaydimmer.com/mac/guides) · [Windows Local Automation](local-automation/README.md) · [Support](https://displaydimmer.com/support)
