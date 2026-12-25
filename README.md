@@ -6,7 +6,7 @@ Display Dimmer by Vantari Works lets you adjust brightness and contrast for free
 | :---: | :---: |
 | Windows 10 and 11 · 150,000+ installs | macOS 14 or later · Apple silicon and Intel |
 | <a href="https://displaydimmer.com/"><img src="docs/images/windows-main.webp" alt="Display Dimmer for Windows controlling one external monitor" width="400"></a> | <a href="https://displaydimmer.com/mac"><img src="docs/images/mac-main.png" alt="Display Dimmer for Mac adjusting two displays together" width="400"></a> |
-| [Windows features](https://displaydimmer.com/) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) | [Mac features](https://displaydimmer.com/mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
+| [Windows features](https://displaydimmer.com/) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) | [Mac features](https://displaydimmer.com/mac) · [Homebrew](#get-started-on-mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
 
 Display Dimmer can change a compatible monitor’s hardware brightness directly through **DDC/CI**. If the screen is still too bright at its lowest setting, you can use software dimming to go lower on supported displays.
 
@@ -23,7 +23,15 @@ Pro is a one-time purchase. Mac and Windows licenses are separate. [Compare Free
 
 ### Get started on Mac
 
-[Download the signed and notarized Mac app](https://displaydimmer.com/install-mac), open the ZIP and drag Display Dimmer into **Applications**. Open it from there and choose the display you want to adjust.
+[Download the signed and notarized Mac app](https://displaydimmer.com/install-mac), open the ZIP and drag Display Dimmer into **Applications**.
+
+Or run this command in Terminal to install the same app from our [Homebrew tap](https://github.com/VantariWorks/homebrew-tap).
+
+```sh
+brew install --cask vantariworks/tap/display-dimmer
+```
+
+Open **Display Dimmer** from **Applications** and choose the display you want to adjust.
 
 - [Adjust an external monitor without changing your MacBook screen](https://displaydimmer.com/mac/second-monitor-brightness)
 - [Dim a screen below its hardware minimum](https://displaydimmer.com/mac/screen-dimmer)
