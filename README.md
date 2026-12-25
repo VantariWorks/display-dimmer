@@ -4,7 +4,8 @@ Display Dimmer by Vantari Works lets you adjust brightness and contrast for free
 
 | [Download for Windows](https://apps.microsoft.com/detail/9NBWHFCLN6CM?cid=github) | [Download for Mac](https://displaydimmer.com/install-mac) |
 | :---: | :---: |
-| Windows 10 and 11 · 150,000+ installs | macOS 14 or later · Apple silicon and Intel |
+| Windows 10 and 11 | macOS 14 or later · Apple silicon and Intel |
+| [![Reported Windows installs](https://badges.displaydimmer.com/windows/reported-installs.svg)](https://displaydimmer.com/privacy) | [![Reported Mac installs](https://badges.displaydimmer.com/mac/reported-installs.svg)](https://displaydimmer.com/privacy-mac) |
 | <a href="https://displaydimmer.com/"><img src="docs/images/windows-main.webp" alt="Display Dimmer for Windows controlling one external monitor" width="400"></a> | <a href="https://displaydimmer.com/mac"><img src="docs/images/mac-main.png" alt="Display Dimmer for Mac adjusting two displays together" width="400"></a> |
 | [Windows features](https://displaydimmer.com/) · [Releases](https://github.com/VantariWorks/display-dimmer/releases) | [Mac features](https://displaydimmer.com/mac) · [Homebrew](#get-started-on-mac) · [Release notes](https://displaydimmer.com/mac/changelog) |
 
@@ -41,6 +42,8 @@ Open **Display Dimmer** from **Applications** and choose the display you want to
 - [Troubleshoot Mac display controls](https://displaydimmer.com/mac/troubleshooting)
 
 ## Windows Monitor Brightness Control
+
+[![Reported Windows installs](https://badges.displaydimmer.com/windows/reported-installs.svg)](https://displaydimmer.com/privacy) &nbsp; <sup>Updated twice daily</sup>
 
 On Windows 10 and 11, Display Dimmer controls hardware brightness through DDC/CI or WMI and uses GPU gamma for software dimming. **Display Dimmer does not use a translucent desktop overlay to dim the screen.**
 
