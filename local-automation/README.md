@@ -8,13 +8,15 @@ Display Dimmer 2.2.10 introduced temperature control in API **1.1**, including a
 
 Display Dimmer 2.2.11 introduced conditional brightness automation resume in API **1.2**. Display Dimmer 2.2.12 retained that command and added saved preset listing (`list-presets`) and recall (`presets`) to the same API revision. Check the running app's relevant capability before using those features. A newer preset already contains its display targets; older presets need one explicit `--target` at recall time.
 
-Display Dimmer 2.2.15 retains wire API **1** and revision **1.2**, unchanged from 2.2.14. The running app advertises `temperature`, `temperature-kelvin`, `external-temperature`, `presets`, `list-presets`, and `resume-automation`; check the relevant capability, not just `--api-version`. Native Triggers and WMI brightness, introduced in 2.2.13, remain app features; the CLI has no command to configure Triggers or enable WMI. The schedule/app-rule state flags do not report Trigger ownership or interruptions.
+Display Dimmer for Windows 2.2.22 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
 
-In **2.2.15**, a manual brightness command pauses brightness from the active schedule or app rule while its contrast and temperature continue. Manual contrast and temperature commands pause only their own level. Presets pause only the levels they include. These behavior changes do not add CLI commands or change the API revision.
+In 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
+
+Since **2.2.15**, a manual brightness command pauses brightness from the active schedule or app rule while its contrast and temperature continue. Manual contrast and temperature commands pause only their own level. Presets pause only the levels they include. These behavior changes do not add CLI commands or change the API revision.
 
 ## Unattended Pro activation for IT
 
-Display Dimmer 2.2.12+ also accepts a standalone Lemon Squeezy activation command. Run `DisplayDimmer.Cli.exe --activate-license --license-key-stdin --silent` in the intended Windows user context and supply the key through redirected stdin from your deployment secret store. Activation works while the app is Free and does not require a running app or Local automation. Restart an already-running app afterward. This is per-user licensing, not machine-wide activation or a wire API command. See [IT deployment](docs/it-license-deployment.md) for safe repeat deployment, account scope, exit codes and fleet rate staggering.
+For Windows keys purchased through Stripe, PayPal or the earlier Lemon Squeezy checkout, see [IT license deployment](docs/it-license-deployment.md). The one-time activation command works before Pro or Local automation is enabled. Microsoft Store purchases use **Restore Pro** in the app.
 
 ## Requirements for display control
 
@@ -181,13 +183,13 @@ DisplayDimmer.Cli.exe --set-brightness 45 --target primary --source cli
 DisplayDimmer.Cli.exe --update-external-brightness 45 --target primary --source desk-light-sensor
 ```
 
-By default, `--set-brightness` acts like a manual override. Pass `--source cli` when you want that intent to be explicit in a saved script. In 2.2.15 this pauses the target's automated brightness while contrast and temperature continue. A brightness-only rule is fully paused by that change.
+By default, `--set-brightness` acts like a manual override. Pass `--source cli` when you want that intent to be explicit in a saved script. Since 2.2.15, this pauses the target's automated brightness while contrast and temperature continue. A brightness-only rule is fully paused by that change.
 
 If a script temporarily overrides an active rule, record that the rule was unpaused before the write. When the temporary level is no longer needed, API 1.2 `--resume-automation --target <stable-id> --expected-brightness <temporary-level>` can release that brightness interruption without restoring a stale number; check the running app's `resume-automation` capability first. The expected level detects a different later percentage, but cannot identify a newer user action at the same percentage. The named-source cooperative handoff below already existed in 2.2.10 and does not dim through an active rule.
 
-In 2.2.15, `scheduleInterrupted`, `perAppInterrupted` and `automationInterrupted` do not describe every paused level. A contrast-only pause can exist without either brightness-interruption flag. Check `temperatureAutomationInterrupted` separately for temperature. The guarded Resume command still has the contrast and Trigger effects described below.
+Since 2.2.15, `scheduleInterrupted`, `perAppInterrupted` and `automationInterrupted` do not describe every paused level. A contrast-only pause can exist without either brightness-interruption flag. Check `temperatureAutomationInterrupted` separately for temperature. The guarded Resume command still has the contrast and Trigger effects described below.
 
-Automation resume also releases manual contrast holds on the targeted schedule/app rules. The expected-brightness check does not compare contrast, so do not use this command when an existing manual contrast intervention must remain in place. Temperature intervention has its own `--resume-temperature` command. From 2.2.13 onward, successful `--resume-automation` also releases targeted manual Trigger interruptions; schedule/app-rule state flags alone cannot identify those interruptions.
+`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. In 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
 
 For each display, one selected app rule supplies its included brightness, contrast, and temperature levels. A schedule can supply levels that app rule leaves unchanged; another matching app rule cannot fill those omitted levels. App rules take priority over schedules for levels they include. Preset-linked rules use the preset's saved display targets and levels, not unapplied Presets edits.
 
@@ -224,13 +226,15 @@ See the [temperature reference](docs/cli-api-v1.md#temperature-control-api-11) f
 
 ## DDC/CI, Gamma, And VCP
 
-Normal `--set-brightness` uses Display Dimmer's normal brightness path for each display: DDC/CI when enabled and healthy, or software/gamma when DDC/CI is disabled, unavailable, or unreliable. Use `--brightness-mode gamma` or `--brightness-mode software` when a script should disable DDC/CI first, move through a safe neutral 100% gamma handoff, and then set the requested software/gamma brightness. Use `--brightness-mode ddc` when a script should enable DDC/CI first, then set brightness through Display Dimmer's normal DDC-capable path.
+By default, `--set-brightness` follows the display’s configured mode. Use `--brightness-mode gamma` or `--brightness-mode software` when a script should disable DDC/CI first, move through a safe neutral 100% gamma handoff, and then set the requested software/gamma brightness. Use `--brightness-mode ddc` when a script should enable DDC/CI first, then set brightness through Display Dimmer's normal DDC-capable path.
 
-In 2.2.13, normal brightness commands keep the current WMI/DDC/software preference unless `--brightness-mode` is supplied. An explicit `gamma`, `software`, or `ddc` mode disables normal WMI brightness before selecting that route; hardware release stays on the background worker. `--set-ddc` changes only the DDC preference and does not toggle WMI.
+Normal brightness commands keep the configured dimming mode unless `--brightness-mode` is supplied. An explicit `gamma`, `software`, or `ddc` mode disables normal WMI brightness before selecting that route; hardware release stays on the background worker. `--set-ddc` changes only the DDC preference and does not toggle WMI.
 
 Use `--set-ddc enabled` or `--set-ddc disabled` when a script needs to change the saved DDC/CI preference. When the preference changes from enabled to disabled, Display Dimmer sets and saves gamma brightness at a neutral 100% while preserving gamma contrast, preventing accidental double dimming over low monitor hardware brightness. Repeating `--set-ddc disabled` while DDC/CI is already disabled is a no-op. Enabling DDC/CI starts a background brightness read so Display Dimmer can adopt the monitor's current hardware level instead of immediately writing the software-dimming level to it. The command reply can arrive before this handoff completes, and newer brightness requests take precedence. `--set-ddc` saves the preference automatically, without `--save`.
 
-For normal scripts, prefer one `--set-brightness` command. Disabling DDC/CI no longer carries a low hardware brightness percentage into gamma. An extra-dark script must opt into both layers explicitly: establish neutral gamma, write raw monitor brightness after checking VCP `0x10`, and then request software/gamma dimming:
+For everyday dimming below a monitor’s minimum, try **Settings > Displays > Dimming options > Hardware + software** on a supported display. Then use `--set-brightness` without `--brightness-mode`. The app handles both ranges on one slider.
+
+Only use the following raw VCP sequence if your script needs independent control of both layers.
 
 ```powershell
 DisplayDimmer.Cli.exe --set-brightness 100 --brightness-mode gamma --target dd_your_display_id --source cli --json
@@ -238,7 +242,7 @@ DisplayDimmer.Cli.exe --set-vcp 0x10 10 --target dd_your_display_id --verify --j
 DisplayDimmer.Cli.exe --set-brightness 20 --brightness-mode gamma --target dd_your_display_id --source cli --json
 ```
 
-Raw VCP `0x10` values are monitor-specific and are not necessarily percentages; read the monitor's current value and `vcpMax` first. This pattern also requires Settings > General > **Reset hardware brightness on exit (DDC/CI and WMI)** to be turned off. For the full extra-dark recipe, including cautious values, error checking, and exact restore behavior, see [Automation Recipes](examples/automation-recipes/README.md#extra-dark-dimming).
+Raw VCP `0x10` values are monitor-specific and are not necessarily percentages; read the monitor's current value and `vcpMax` first. This pattern also requires Settings > General > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off. For the full extra-dark recipe, including cautious values, error checking, and exact restore behavior, see [Automation Recipes](examples/automation-recipes/README.md#extra-dark-dimming).
 
 Display Dimmer also includes advanced VCP commands for monitors that support DDC/CI features such as input source, volume, mute, raw monitor contrast, and selected color controls.
 

@@ -8,9 +8,11 @@ Display Dimmer 2.2.12 adds saved preset listing and recall to API revision **1.2
 
 Display Dimmer 2.2.11 introduced conditional brightness automation resume in API revision **1.2** (`resume-automation` capability); 2.2.12 retains it. It lets a temporary brightness controller release a manual schedule/app-rule interruption without writing a stale pre-override level. Cooperative named-source brightness handoff to schedules and app rules was already available in 2.2.10; it is a separate, pre-existing contract.
 
-Display Dimmer 2.2.15 retains wire API **1** and revision **1.2**, unchanged from 2.2.14. The running app advertises `temperature`, `temperature-kelvin`, `external-temperature`, `presets`, `list-presets`, and `resume-automation`; check the relevant capability, not just `--api-version`. Native Triggers and WMI brightness, introduced in 2.2.13, remain app features; the CLI has no command to configure Triggers or enable WMI. The schedule/app-rule state flags do not report Trigger ownership or interruptions.
+Display Dimmer for Windows 2.2.22 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
 
-In **2.2.15**, manual brightness, contrast and temperature commands hold only the level they change in an active schedule or app rule. Other included levels continue running. Preset recall holds its included levels and leaves omitted levels under their existing automation or manual control. Earlier app versions can pause an entire brightness-containing rule after a manual brightness change; the unchanged API revision is not a way to detect this difference.
+In 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
+
+Since **2.2.15**, manual brightness, contrast and temperature commands hold only the level they change in an active schedule or app rule. Other included levels continue running. Preset recall holds its included levels and leaves omitted levels under their existing automation or manual control. Earlier app versions can pause an entire brightness-containing rule after a manual brightness change; the unchanged API revision is not a way to detect this difference.
 
 The user-facing executable is the Display Dimmer command-line tool (`DisplayDimmer.Cli.exe`).
 
@@ -59,8 +61,10 @@ The WPF app can parse the same arguments internally, but the console companion i
 ## Unattended Pro Activation (CLI only, 2.2.12+)
 
 `DisplayDimmer.Cli.exe --activate-license --license-key-stdin --silent` activates
-a perpetual direct-purchase Lemon Squeezy license without starting the app or
-requiring Pro or Local automation. Supply one key line through redirected stdin,
+a direct Windows Pro key without starting the app or
+requiring Pro or Local automation. In 2.2.22 the same command accepts keys from
+Stripe, PayPal and eligible legacy Lemon Squeezy purchases.
+Supply one key line through redirected stdin,
 then close input; input is bounded to 512 characters with a 10-second deadline.
 Use `--json` instead of `--silent` for a structured result. Convenience forms
 `--activate-license <key>` and `--activate-license=<key>` are accepted, but keys
@@ -87,6 +91,10 @@ The activation `--json` result has this shape (example: a new activation):
 {"provider":"lemonsqueezy","scope":"currentUser","outcome":"activated","success":true,"exitCode":0,"restartRequired":true}
 ```
 
+In 2.2.22, `provider` still returns `"lemonsqueezy"` for compatibility, even for
+keys purchased through Stripe or PayPal. Use `exitCode`, `success` and `outcome`
+to check activation. The purchase receipt identifies the payment method.
+
 `restartRequired` is true for a successful new or same-key result: restart only if
 the GUI was already running. The result has no wire API version, license key,
 customer fields or provider response body. `outcome` is a fixed machine-readable
@@ -96,11 +104,9 @@ value, not remote error text. Success outcomes are `activated` and
 `wrongProduct`, `storageError`, `protocolError`, `operationFailed`, `activationBusy`,
 `networkUnavailable`, `cancelled`, `inputTimeout`, and `inputUnavailable`.
 
-The CLI schedules overall command cancellation after 30 seconds, stdin waits at
-most 10 seconds, and cache-lock acquisition waits at most 5 seconds. The existing
-activation HTTP timeout is 12 seconds; a best-effort rollback uses its separate
-existing 12-second timeout. These bounds do not guarantee that a provider-side
-activation was cancelled or never accepted. They are not a fleet retry policy.
+The CLI requests cancellation after 30 seconds. The key must arrive within
+10 seconds. The direct activation request has a 12-second HTTP timeout.
+A timeout can occur after the server has accepted the activation.
 
 This is a one-shot process: run it once per intended app user during deployment
 or first logon. It exits after the activation result/cache write and leaves no
@@ -190,11 +196,11 @@ DisplayDimmer.Cli.exe --apply-preset "your_preset_id" --json
 
 The matching raw API request is `{ "apiVersion": 1, "command": "apply-preset", "preset": "Evening" }`. Supplying `--target` for a preset with saved displays returns `targetUnsupportedForFixedPreset`: its saved displays cannot be retargeted. An older preset without saved displays instead requires exactly one `--target` expression: `all`, a stable display ID from `--list-displays`, `primary`, or a linked group target ID. For example: `DisplayDimmer.Cli.exe --apply-preset "Older preset" --target primary --json`. Repeated targets are invalid for either kind of preset.
 
-The request uses the app's normal manual preset path. In 2.2.15 only its included controls receive manual holds; omitted controls remain under their existing automation or manual ownership. The main window and Settings show which levels are paused; other included rule levels continue running. A successful response means the app accepted the request for available controls and displays, not that a physical monitor write was verified. Use `--get-state` to inspect the app's effective levels. `--save`, `--source`, `--brightness-mode`, and separate level fields are not valid with this command.
+The request uses the app's normal manual preset path. Since 2.2.15, only its included controls receive manual holds; omitted controls remain under their existing automation or manual ownership. The main window and Settings show which levels are paused; other included rule levels continue running. A successful response means the app accepted the request for available controls and displays, not that a physical monitor write was verified. Use `--get-state` to inspect the app's effective levels. `--save`, `--source`, `--brightness-mode`, and separate level fields are not valid with this command.
 
 ## Conditional Brightness Automation Resume (API 1.2)
 
-An ordinary `--set-brightness ... --source cli` interrupts active brightness automation. In 2.2.15, contrast and temperature from that schedule or app rule continue unless separately held. API 1.2 adds a CLI way for a temporary controller to release **that manual interruption** without writing a stale pre-override level:
+An ordinary `--set-brightness ... --source cli` interrupts active brightness automation. Since 2.2.15, contrast and temperature from that schedule or app rule continue unless separately held. API 1.2 adds a CLI way for a temporary controller to release **that manual interruption** without writing a stale pre-override level:
 
 ```powershell
 DisplayDimmer.Cli.exe --resume-automation --target dd_your_stable_id --expected-brightness 20 --json
@@ -206,7 +212,7 @@ For a temporary script override, use the stable physical display target ID retur
 
 This differs from the pre-existing named-source handoff: `--set-brightness ... --source <name>` without `--save` stands down when a schedule or app rule owns brightness and remembers a fresh external value for later handoff. Contrast-only and temperature-only rules leave brightness available. From 2.2.13 onward, an active unsuppressed Trigger also owns brightness and blocks a cooperative write. Cooperative updates do not clear existing manual interruptions. The 2.2.10 app supports that cooperative handoff, but its CLI cannot explicitly release a manual brightness interruption.
 
-Automation resume also releases manual contrast holds on the targeted schedule/app rules. The expected-brightness check does not compare contrast, so do not use this command when an existing manual contrast intervention must remain in place. Temperature intervention has its own `--resume-temperature` command. In 2.2.13, a successful `--resume-automation` also releases targeted manual Trigger interruptions; its state response still has no Trigger interruption flags.
+`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. In 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
 
 Only use `--resume-automation` after recording that the target was *not already interrupted* before your temporary override. The level comparison protects against a different later level, but cannot distinguish another manual action that happened to choose the same percentage. A newer manual action at that same percentage is an unresolved ambiguity; automation clients should avoid blindly releasing another user's intervention.
 
@@ -217,7 +223,7 @@ Only use `--resume-automation` after recording that the target was *not already 
 | `--help` | Print CLI help. |
 | `--version` | Print Display Dimmer version text. |
 | `--api-version` | Print the CLI/API protocol version. |
-| `--activate-license <key>` or `--activate-license --license-key-stdin` | Standalone perpetual Lemon Squeezy activation for the current Windows user; no running app/API required. Prefer redirected stdin. |
+| `--activate-license <key>` or `--activate-license --license-key-stdin` | Standalone direct Windows Pro key activation for the current Windows user; no running app/API required. Prefer redirected stdin. |
 | `--list-displays` | List connected displays and copy-paste target IDs. |
 | `--get-state` | Return display state and automation state. |
 | `--list-presets` | List saved Pro preset names, IDs, and whether recall requires a target. Read-only; no target accepted. |
@@ -451,7 +457,7 @@ DisplayDimmer.Cli.exe --set-brightness 70 --target dd_your_stable_id --timeout 1
 
 ### Software Brightness After Updating
 
-In 2.2.15, the upgrade brightness safety check can keep a low software-brightness request at a brighter level. Open the main window to review the brightness notice before relying on very low software levels. This protection does not raise hardware brightness. Check `--get-state` for the effective brightness; accepting a command is not proof that its requested level reached the display.
+Since 2.2.15, the upgrade brightness safety check can keep a low software-brightness request at a brighter level. Open the main window to review the brightness notice before relying on very low software levels. This protection does not raise hardware brightness. Check `--get-state` for the effective brightness; accepting a command is not proof that its requested level reached the display.
 
 ## Temperature Control (API 1.1)
 
@@ -583,7 +589,9 @@ When `--set-ddc` changes the saved preference from enabled to disabled, it uses 
 
 From 2.2.12, disabling DDC cancels stale prepared ordinary brightness writes, and native writes to the same display wait for the preceding provider to return. A raw command can fail or time out if an already-started driver call does not return; check the response and each target result, and stop this sequence on failure. This does not make multiple commands/displays an atomic transaction or promise FIFO ordering. Wire API version 1 is unchanged.
 
-Most scripts should use normal `--set-brightness`. Disabling DDC/CI no longer transfers a low hardware brightness percentage into gamma. Extra-dark dimming therefore requires an explicit advanced opt-in:
+For everyday dimming below a monitor’s minimum, try **Settings > Displays > Dimming options > Hardware + software** on a supported display. Then use `--set-brightness` without `--brightness-mode`. The app handles both ranges on one slider.
+
+If your script needs independent control of both layers, follow these steps.
 
 1. Establish neutral 100% gamma through `--brightness-mode gamma`, which also safely disables DDC/CI.
 2. Read raw VCP `0x10` and its monitor-reported maximum, then write a cautious low hardware value with verification.
@@ -593,7 +601,7 @@ From 2.2.13 onward, disable all Triggers that can target this display before cap
 
 This recipe requires DDC/CI hardware brightness VCP `0x10`; it is not a WMI laptop-backlight recipe. The CLI does not provide WMI enable, capture, or restore commands.
 
-This deliberately combines raw monitor hardware brightness with Display Dimmer gamma dimming. VCP `0x10` values are monitor-specific and are not necessarily percentages. The pattern requires Display Dimmer > Settings > General > **Reset hardware brightness on exit (DDC/CI and WMI)** to be turned off, and the script must capture enough state to restore both layers. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious copy-paste commands, validation, and restore behavior.
+This deliberately combines raw monitor hardware brightness with Display Dimmer gamma dimming. VCP `0x10` values are monitor-specific and are not necessarily percentages. The pattern requires Display Dimmer > Settings > General > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off, and the script must capture enough state to restore both layers. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious copy-paste commands, validation, and restore behavior.
 
 Normal `--set-contrast` stays on Display Dimmer's software/gamma contrast path. It does not change the monitor's hardware OSD contrast setting.
 
@@ -778,9 +786,9 @@ Key fields:
 | `controlMode` | `ddc`, `wmi`, `software`, `disabled`, or `unknown`. `wmi` means the internal panel's verified WMI hardware route is active. |
 | `brightness` | Current Display Dimmer brightness state. |
 | `scheduleActive` | A schedule is active or currently eligible for this display; it can be covered by an app rule or include only contrast/temperature. Not proof of brightness ownership. |
-| `scheduleInterrupted` | A schedule brightness hold or explicit whole-rule override exists for this display. In 2.2.15, other included levels may still run. |
+| `scheduleInterrupted` | A schedule brightness hold or explicit whole-rule override exists for this display. Since 2.2.15, other included levels may still run. |
 | `perAppActive` | An app rule contributes an included level on this display, including contrast/temperature-only rules. Not proof of brightness ownership. |
-| `perAppInterrupted` | An app-rule suspension exists for this display. In 2.2.15 this can be a brightness-only hold while other included levels still run. |
+| `perAppInterrupted` | An app-rule suspension exists for this display. Since 2.2.15, this can be a brightness-only hold while other included levels still run. |
 | `automationInterrupted` | `scheduleInterrupted \|\| perAppInterrupted`; not a complete per-level pause summary. |
 | `externalBrightnessActive` | A cooperative external controller has a fresh handoff value for this display. |
 | `externalBrightness` | The latest cooperative external brightness value, when present. |
@@ -988,7 +996,7 @@ After a manual/script override:
 }
 ```
 
-The schedule still matches the current time, but a manual/script override is holding one or more levels. In 2.2.15, use **Resume schedules** or **Resume app rules** in Settings, or the corresponding Resume action in the main window, to resume saved automation. Resume keeps unfinished Settings edits; Apply saves those edits separately. Source-specific Resume preserves the priority of any higher-priority app rule; it does not force a covered schedule to replace that rule.
+The schedule still matches the current time, but a manual/script override is holding one or more levels. Since 2.2.15, use **Resume schedules** or **Resume app rules** in Settings, or the corresponding Resume action in the main window, to resume saved automation. Resume keeps unfinished Settings edits; Apply saves those edits separately. Source-specific Resume preserves the priority of any higher-priority app rule; it does not force a covered schedule to replace that rule.
 
 You can also choose **Resume automation** in the main window. For a temporary script override, use the guarded `--resume-automation` command only after recording an unpaused rule and checking the expected brightness, as described above.
 

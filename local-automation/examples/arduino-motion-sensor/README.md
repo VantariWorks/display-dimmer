@@ -1,6 +1,6 @@
 # Arduino Motion Sensor Bridge
 
-For Display Dimmer 2.2.15's separate brightness, contrast and temperature pauses, and the Resume behavior used by these examples, see [Automation compatibility](../README.md#automation-compatibility).
+For details on pausing and resuming individual levels, see [Automation compatibility](../README.md#automation-compatibility).
 
 This example reads a digital motion sensor from an Arduino Uno and controls Display Dimmer from PowerShell.
 

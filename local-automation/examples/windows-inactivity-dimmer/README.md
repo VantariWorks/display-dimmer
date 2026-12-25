@@ -1,6 +1,6 @@
 # Windows Inactivity Dimmer
 
-For Display Dimmer 2.2.15's separate brightness, contrast and temperature pauses, and the Resume behavior used by these examples, see [Automation compatibility](../README.md#automation-compatibility).
+For details on pausing and resuming individual levels, see [Automation compatibility](../README.md#automation-compatibility).
 
 Dim eligible screens after five minutes without keyboard or mouse input. When you return, the watcher resumes an automation rule that was active before idle; otherwise it restores each screen's captured brightness. The default idle level is 20%. The watcher uses Display Dimmer's [Local automation CLI](../../docs/local-automation-api.md); it does not set the DDC/CI preference or save a new brightness baseline.
 

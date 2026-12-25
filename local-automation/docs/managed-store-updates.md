@@ -1,20 +1,26 @@
 # Managed Microsoft Store updates
 
-Applies to Display Dimmer 2.2.12 through 2.2.15. This guide explains the app's update behavior
-and Microsoft Store controls for managed Windows deployments.
+This guide covers Display Dimmer 2.2.22 for Windows.
 
 ## What Display Dimmer does
 
-The app does not download or install its own updates. It checks the small
-`https://displaydimmer.com/latest-version.txt` file with a bounded request and a
-saved 24-hour throttle. When the main window is visible and ready, an available-version
-notice offers **Not now** or **Update**; Update opens the Microsoft Store product
-page. It does not stop the app or revoke Pro because an update is available.
+Starting in 2.2.21, you can install an available Microsoft Store update from
+Display Dimmer. The app reopens after a successful installation. When the
+in-app path is unavailable, you can check the Microsoft Store directly.
 
-The app does not call Store package-update discovery, download/install or
-mandatory-update enforcement APIs. Selecting **Make this update mandatory** in
-Partner Center does not add that behavior. Microsoft documents mandatory status
-as metadata for app-enforced behavior, rather than OS enforcement.
+Three things affect when a user sees an update.
+
+- **Reminder.** Display Dimmer checks [the announced Windows version](https://displaydimmer.com/latest-version.txt)
+  at most once in 24 hours during normal use. Users can postpone a reminder or
+  dismiss it for that version.
+- **Availability.** Microsoft Store determines which package it can offer this
+  device. During a gradual rollout, a newer release can appear in the changelog
+  before a particular device receives it.
+- **Automatic updates.** Windows can independently update Store apps. Dismissing
+  a Display Dimmer reminder does not turn off Store updates.
+
+Display Dimmer 2.2.22 does not block use or revoke Pro at a mandatory update
+deadline. Microsoft describes how apps can enforce the [mandatory update flag](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/package-updates-from-store#mandatory-package-updates).
 
 ## Managed controls
 
@@ -32,14 +38,9 @@ organization's other app-update requirements before applying them. An MDM or
 deployment tool's explicit app install/update action is a separate management
 decision; this guide does not promise to block it.
 
-After disabling automatic Store updates, IT remains responsible for choosing and
-delivering updates. The optional Display Dimmer version notice can still appear;
-there is no separate managed switch for that notice or an app-specific updater
-in this release. A consumer Store pause is not a permanent fleet update policy.
-
-No separately signed offline installer, MSI/MSIX license injection or per-app
-version-pin channel is shipped by this change. A generated unsigned `.msixupload`
-is for Store submission, not an installer to send to an organization.
+After disabling automatic Store updates, plan how IT will deliver updates.
+The app can still display a reminder. Check which manual update paths your
+organization permits before relying on this policy for a controlled rollout.
 
 ## Activation is separate
 

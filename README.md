@@ -12,16 +12,16 @@ Display Dimmer by Vantari Works lets you adjust brightness and contrast for free
 <details>
 <summary>See Settings on Windows and Mac</summary>
 
-In both examples, five minutes of inactivity lowers the brightness limit to 20%, sets contrast to 45% and warms the screen to 4,400 K.
+These App rules set brightness to 70% for the browser and 50% for the code editor. Contrast and color temperature stay unchanged.
 
 <p align="center">
   <strong>Windows</strong><br>
-  <a href="docs/images/windows-settings.png"><img src="docs/images/windows-settings.png" width="630" alt="Windows Settings showing the Idle trigger with brightness, contrast and temperature controls"></a>
+  <a href="docs/images/windows-app-rules.png"><img src="docs/images/windows-app-rules.png" width="630" alt="Windows Settings with Microsoft Edge at 70% and the Visual Studio rule open at 50%"></a>
 </p>
 
 <p align="center">
   <strong>Mac</strong><br>
-  <a href="docs/images/mac-settings.png"><img src="docs/images/mac-settings.png" width="630" alt="Mac Settings showing the same Idle trigger, with the Mac lock trigger above it"></a>
+  <a href="docs/images/mac-app-rules.png"><img src="docs/images/mac-app-rules.png" width="630" alt="Mac Settings with Safari at 70% and the Xcode rule open at 50%"></a>
 </p>
 
 </details>

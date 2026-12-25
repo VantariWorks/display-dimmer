@@ -101,7 +101,7 @@ brightness-focused; they do not gain preset parameters automatically.
 
 ## Automation Compatibility
 
-Display Dimmer 2.2.15 keeps brightness, contrast and temperature control separate. A manual brightness command pauses only automated brightness; a manual contrast or temperature command pauses only that level. A preset pauses the levels it includes and leaves the others under their existing control.
+Since 2.2.15, Display Dimmer keeps brightness, contrast and temperature control separate. A manual brightness command pauses only automated brightness; a manual contrast or temperature command pauses only that level. A preset pauses the levels it includes and leaves the others under their existing control.
 
 The examples retain their existing conservative checks. `scheduleActive` and `perAppActive` can describe color-only rules, while the brightness-interruption flags do not summarize every paused level. A bridge may therefore stand by even when a color-only rule leaves brightness available. See the [state-field reference](../docs/cli-api-v1.md#display-fields) for the exact fields and limitations.
 

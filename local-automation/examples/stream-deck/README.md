@@ -1,6 +1,6 @@
 # Stream Deck And Macro Button Examples
 
-For Display Dimmer 2.2.15's separate brightness, contrast and temperature pauses, and the Resume behavior used by these examples, see [Automation compatibility](../README.md#automation-compatibility).
+For details on pausing and resuming individual levels, see [Automation compatibility](../README.md#automation-compatibility).
 
 These examples show how to run `DisplayDimmer.Cli.exe` from Stream Deck or another macro tool that can launch a program with arguments.
 
