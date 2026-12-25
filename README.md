@@ -14,6 +14,8 @@ Display Dimmer can change a compatible monitor’s hardware brightness directly 
 
 ## Display Dimmer for Mac
 
+[![Reported Mac installs](https://badges.displaydimmer.com/mac/reported-installs.svg)](https://displaydimmer.com/privacy-mac) <sub>Counts Mac app profiles that have shared usage data. Updated twice daily.</sub>
+
 Use your MacBook and an external monitor at different brightness levels, or select **All displays** to adjust them together. Display Dimmer uses native brightness controls on supported built-in and Apple displays, DDC/CI on compatible external monitors, and software dimming where supported.
 
 - **Free** includes brightness and contrast for each screen, hardware and software dimming, and a combined mode. Two hotkeys and idle dimming apply to all displays.
