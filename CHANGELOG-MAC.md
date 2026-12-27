@@ -2,6 +2,27 @@
 
 Display Dimmer for Mac · [Download for Mac](https://displaydimmer.com/install-mac) · [Windows changelog](CHANGELOG-WINDOWS.md)
 
+## v1.0.3 (December 27, 2026)
+
+Enjoy more reliable dimming, new shortcuts and greater control over your display settings.
+
+### New
+
+- A Reduce motion option to minimize interface animations without affecting smooth brightness transitions.
+- Modifier + scroll shortcuts for adjusting display levels with your mouse or trackpad.
+- An option to limit color temperature to 6,500 K (neutral), giving warmer temperatures the full slider range.
+- Brightness control inside supported macOS virtual machines with a single Apple Virtual display. Dimming affects only the virtual machine and resets when you quit Display Dimmer.
+
+### Improved
+
+- More reliable dimming recovery after waking your Mac, reconnecting displays or switching HDR on and off.
+- Improved compatibility with other apps that adjust display colors.
+- Refined interface animations, hover feedback and visual details.
+
+### Fixed
+
+- Fixed an issue that could cause a display to forget its saved brightness.
+
 ## v1.0.2 (December 22, 2026)
 
 This update adds color controls to Triggers, introduces smoother animations and improves brightness reliability on external displays.
