@@ -4,6 +4,15 @@ This changelog covers notable Display Dimmer updates.
 
 Some maintenance and packaging-only releases are omitted.
 
+## v2.2.23 (December 28, 2026)
+
+This update improves how Display Dimmer restores your window position and brightness at startup.
+
+### Fixed
+
+- Fixed an issue that could cause the main window to forget its position when you reopened Display Dimmer.
+- Fixed a brief dip in brightness that could occur on some laptops when Display Dimmer started.
+
 ## v2.2.22 (December 24, 2026)
 
 This update expands trigger controls, refreshes the app icon and Settings, and improves dimming across displays.
