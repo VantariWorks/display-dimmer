@@ -22,7 +22,7 @@ This is useful for automation outside Display Dimmer's built-in scheduler:
 - Install or update Display Dimmer from the Microsoft Store.
 - Local automation requires Display Dimmer Pro.
 - Display Dimmer must already be running when the task fires.
-- Local automation must be turned on in Settings > General > Advanced > Local automation
+- Local automation must be turned on in Settings > General > Behavior > Advanced > Local automation
 - The task must run as the same Windows user who is running Display Dimmer.
 - Use "Run only when user is logged on".
 - Do not use service/session 0 tasks for display control.

@@ -16,7 +16,7 @@ This example has two scripts:
 ## Before You Start
 
 1. Start Display Dimmer. For automatic sign-in startup, enable its **Start with Windows** setting.
-2. Unlock Pro and enable **Settings > General > Advanced > Local automation**.
+2. Unlock Pro and enable **Settings > General > Behavior > Advanced > Local automation**.
 3. In PowerShell, verify that `DisplayDimmer.Cli.exe --get-state --target all --json` succeeds. Automatic schedule/app-rule resume needs a running app whose response lists `resume-automation` in `capabilities`; older builds are skipped when an active rule owns the display. If the command is unavailable, use `-CliPath "C:\path\to\DisplayDimmer.Cli.exe"` with the scripts below.
 4. Keep these example files in a permanent folder if you create a scheduled task. The task runs the script from that exact path.
 

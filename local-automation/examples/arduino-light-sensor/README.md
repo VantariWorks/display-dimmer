@@ -63,7 +63,7 @@ By default, this only changes live brightness. It does not save brightness setti
 1. Upload `ArduinoLightSensor.ino` to the Arduino.
 2. Close Arduino Serial Monitor so PowerShell can use the COM port.
 3. Start the Microsoft Store version of Display Dimmer.
-4. Open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
+4. Open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
 5. Run `DisplayDimmer.Cli.exe --list-displays` and copy the `targetId` for your display. Prefer a `dd_...` value for a bridge you plan to keep running.
 6. Run the bridge in dry-run mode first:
 
@@ -225,7 +225,7 @@ Close Arduino Serial Monitor before running the PowerShell bridge. Only one prog
 
 Install or update Display Dimmer from the Microsoft Store, then start Display Dimmer from the Start menu or tray.
 
-Open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
+Open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
 
 Open PowerShell and confirm the Display Dimmer command-line tool is available:
 

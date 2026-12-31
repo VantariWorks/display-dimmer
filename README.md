@@ -43,7 +43,7 @@ Pro is a one-time purchase. Mac and Windows licenses are separate. [Compare Free
 
 ### Get started on Mac
 
-[Download the signed and notarized Mac app](https://displaydimmer.com/install-mac), open the ZIP and drag Display Dimmer into **Applications**.
+[Download Display Dimmer for Mac](https://displaydimmer.com/install-mac). In **Finder → Downloads**, double-click the **DMG**. Drag **Display Dimmer** to **Applications**, then eject the disk image.
 
 Or run this command in Terminal to install the same app from our [Homebrew tap](https://github.com/VantariWorks/homebrew-tap).
 

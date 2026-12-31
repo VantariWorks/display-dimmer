@@ -15,7 +15,8 @@ payment confirmation cannot activate Pro.
 ## Scope and prerequisites
 
 - Use the matching app and CLI from the current Windows package. This guide
-  covers 2.2.22. The command first appeared in 2.2.12 for older licenses.
+  covers 2.2.23. Stripe and PayPal keys require 2.2.19 or later. The command
+  supports legacy Lemon Squeezy keys from 2.2.12 onward.
 - The command can activate a Free installation with Local automation off.
   It runs once, without opening Display Dimmer or changing display levels.
 - Run as the Windows user who will use Display Dimmer. The encrypted entitlement
@@ -159,7 +160,7 @@ The activation `--json` result has this shape (example: a new activation):
 {"provider":"lemonsqueezy","scope":"currentUser","outcome":"activated","success":true,"exitCode":0,"restartRequired":true}
 ```
 
-In 2.2.22, `provider` still returns `"lemonsqueezy"` for compatibility, even for
+For compatibility, `provider` returns `"lemonsqueezy"` even for
 keys purchased through Stripe or PayPal. Use `exitCode`, `success` and `outcome`
 to check activation. The purchase receipt identifies the payment method.
 

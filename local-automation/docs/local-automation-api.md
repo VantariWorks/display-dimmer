@@ -12,9 +12,9 @@ Display Dimmer 2.2.12 introduced Pro saved-preset listing (`list-presets`) and r
 
 Display Dimmer 2.2.11 introduced conditional brightness automation resume in API **1.2**; 2.2.12 retains it. Basic idle dim/restore of displays without an active rule works with 2.2.10. Dimming through an active rule and then resuming it requires a running 2.2.11 or later app advertising `resume-automation`; check that capability before using it.
 
-Display Dimmer for Windows 2.2.22 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
+Display Dimmer for Windows 2.2.23 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
 
-In 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
+Since 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
 
 Since **2.2.15**, manual brightness, contrast and temperature commands hold only the level they change in an active schedule or app rule. Other included levels continue running. Preset recall holds its included levels and leaves omitted levels under their existing automation or manual control. Earlier app versions can pause an entire brightness-containing rule after a manual brightness change; the unchanged API revision is not a way to detect this difference.
 
@@ -34,7 +34,7 @@ The command-line tool sends requests to the already-running Display Dimmer app. 
 
 Install or update Display Dimmer from the Microsoft Store, then start Display Dimmer from the Start menu or tray.
 
-Open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, and turn on **Local automation**. You can also use that window to copy display target IDs.
+Open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, and turn on **Local automation**. You can also use that window to copy display target IDs.
 
 Open PowerShell and confirm the Display Dimmer command-line tool is available:
 
@@ -104,7 +104,7 @@ Check the installed command path:
 (Get-Command DisplayDimmer.Cli.exe -ErrorAction Stop).Source
 ```
 
-If that command fails, open Display Dimmer > Settings > General > Advanced > Local automation and copy a command from the Local automation window.
+If that command fails, open Display Dimmer > Settings > General > Behavior > Advanced > Local automation and copy a command from the Local automation window.
 
 ## Common Commands
 
@@ -124,7 +124,7 @@ Brightness changes are live-only by default. Add `--save` only for scripts that 
 
 Since 2.2.15, the brightness interruption flags are not a complete pause summary: other levels can still be automated, and a contrast-only hold can exist without a brightness interruption. The API adds no new per-level contrast flag. Check temperature ownership separately and retain the contrast/Trigger cautions below when using Resume.
 
-`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. In 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
+`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. Since 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
 
 For each display, one selected app rule supplies its included brightness, contrast, and temperature levels. A schedule can supply levels that app rule leaves unchanged; another matching app rule cannot fill those omitted levels. App rules take priority over schedules for levels they include. Preset-linked rules use the preset's saved display targets and levels, not unapplied Presets edits.
 
@@ -216,7 +216,7 @@ From 2.2.13 onward, disable all Triggers that can target this display before cap
 
 This recipe requires DDC/CI hardware brightness VCP `0x10`; it is not a WMI laptop-backlight recipe. The CLI does not provide WMI enable, capture, or restore commands.
 
-Disabling DDC/CI no longer carries a low hardware brightness percentage into gamma. For a script that explicitly controls both layers, establish neutral gamma, perform an explicit verified raw VCP `0x10` hardware-brightness write, and then apply software/gamma dimming. This advanced pattern requires Settings > General > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious values, validation, and restore behavior.
+Disabling DDC/CI no longer carries a low hardware brightness percentage into gamma. For a script that explicitly controls both layers, establish neutral gamma, perform an explicit verified raw VCP `0x10` hardware-brightness write, and then apply software/gamma dimming. This advanced pattern requires Settings > General > Behavior > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious values, validation, and restore behavior.
 
 From 2.2.12, disabling DDC cancels stale prepared ordinary brightness writes, and native writes to the same display wait for the preceding provider to return. A raw command can fail or time out if an already-started driver call does not return; check the response and each target result, and stop this sequence on failure. This does not make multiple commands/displays an atomic transaction or promise FIFO ordering. Wire API version 1 is unchanged.
 

@@ -1,6 +1,6 @@
 # C# Client Example
 
-This sample is for developers building a local Display Dimmer integration. It is not a separate SDK; normal command-line use can call `DisplayDimmer.Cli.exe` directly.
+To build this example, use the .NET 8 SDK. Scripts can call `DisplayDimmer.Cli.exe` directly without building the example.
 
 The sample shows how a C# app can call `DisplayDimmer.Cli.exe`, read JSON output, choose a display, send a brightness command, and then read state back.
 
@@ -24,7 +24,7 @@ For a real integration, show the display list during setup and store the selecte
 
 - Display Dimmer must already be running.
 - Local automation requires Display Dimmer Pro.
-- Local automation must be turned on in Settings > General > Advanced > Local automation
+- Local automation must be turned on in Settings > General > Behavior > Advanced > Local automation
 - The installed `DisplayDimmer.Cli.exe` command must be available in PowerShell.
 - Run the C# app as the same Windows user as Display Dimmer.
 

@@ -8,15 +8,15 @@ Display Dimmer 2.2.10 introduced temperature control in API **1.1**, including a
 
 Display Dimmer 2.2.11 introduced conditional brightness automation resume in API **1.2**. Display Dimmer 2.2.12 retained that command and added saved preset listing (`list-presets`) and recall (`presets`) to the same API revision. Check the running app's relevant capability before using those features. A newer preset already contains its display targets; older presets need one explicit `--target` at recall time.
 
-Display Dimmer for Windows 2.2.22 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
+Display Dimmer for Windows 2.2.23 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
 
-In 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
+Since 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
 
 Since **2.2.15**, a manual brightness command pauses brightness from the active schedule or app rule while its contrast and temperature continue. Manual contrast and temperature commands pause only their own level. Presets pause only the levels they include. These behavior changes do not add CLI commands or change the API revision.
 
 ## Unattended Pro activation for IT
 
-For Windows keys purchased through Stripe, PayPal or the earlier Lemon Squeezy checkout, see [IT license deployment](docs/it-license-deployment.md). The one-time activation command works before Pro or Local automation is enabled. Microsoft Store purchases use **Restore Pro** in the app.
+For Windows keys from Stripe or PayPal (2.2.19 or later) or the earlier Lemon Squeezy checkout (2.2.12 or later), see [IT license deployment](docs/it-license-deployment.md). The one-time activation command works before Pro or Local automation is enabled. Microsoft Store purchases use **Restore Pro** in the app.
 
 ## Requirements for display control
 
@@ -24,7 +24,7 @@ For Windows keys purchased through Stripe, PayPal or the earlier Lemon Squeezy c
 - Display Dimmer running in the current Windows user session.
 - Display Dimmer Pro unlocked.
 - Local automation enabled in Display Dimmer:
-  Settings > General > Advanced > Local automation
+  Settings > General > Behavior > Advanced > Local automation. If an older version shows **Manage...**, select it to open the controls.
 - PowerShell, Command Prompt, Task Scheduler, or another local tool that can run `DisplayDimmer.Cli.exe`.
 
 Local automation is designed for same-user local control. It is not a remote-control API and is not intended to expose Display Dimmer over a network.
@@ -189,7 +189,7 @@ If a script temporarily overrides an active rule, record that the rule was unpau
 
 Since 2.2.15, `scheduleInterrupted`, `perAppInterrupted` and `automationInterrupted` do not describe every paused level. A contrast-only pause can exist without either brightness-interruption flag. Check `temperatureAutomationInterrupted` separately for temperature. The guarded Resume command still has the contrast and Trigger effects described below.
 
-`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. In 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
+`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. Since 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
 
 For each display, one selected app rule supplies its included brightness, contrast, and temperature levels. A schedule can supply levels that app rule leaves unchanged; another matching app rule cannot fill those omitted levels. App rules take priority over schedules for levels they include. Preset-linked rules use the preset's saved display targets and levels, not unapplied Presets edits.
 
@@ -242,7 +242,7 @@ DisplayDimmer.Cli.exe --set-vcp 0x10 10 --target dd_your_display_id --verify --j
 DisplayDimmer.Cli.exe --set-brightness 20 --brightness-mode gamma --target dd_your_display_id --source cli --json
 ```
 
-Raw VCP `0x10` values are monitor-specific and are not necessarily percentages; read the monitor's current value and `vcpMax` first. This pattern also requires Settings > General > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off. For the full extra-dark recipe, including cautious values, error checking, and exact restore behavior, see [Automation Recipes](examples/automation-recipes/README.md#extra-dark-dimming).
+Raw VCP `0x10` values are monitor-specific and are not necessarily percentages; read the monitor's current value and `vcpMax` first. This pattern also requires Settings > General > Behavior > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off. For the full extra-dark recipe, including cautious values, error checking, and exact restore behavior, see [Automation Recipes](examples/automation-recipes/README.md#extra-dark-dimming).
 
 Display Dimmer also includes advanced VCP commands for monitors that support DDC/CI features such as input source, volume, mute, raw monitor contrast, and selected color controls.
 

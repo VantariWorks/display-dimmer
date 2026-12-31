@@ -1,6 +1,6 @@
 # Managed Microsoft Store updates
 
-This guide covers Display Dimmer 2.2.22 for Windows.
+This guide covers Display Dimmer for Windows from 2.2.21 onward.
 
 ## What Display Dimmer does
 
@@ -19,7 +19,7 @@ Three things affect when a user sees an update.
 - **Automatic updates.** Windows can independently update Store apps. Dismissing
   a Display Dimmer reminder does not turn off Store updates.
 
-Display Dimmer 2.2.22 does not block use or revoke Pro at a mandatory update
+Display Dimmer does not block use or revoke Pro at a mandatory update
 deadline. Microsoft describes how apps can enforce the [mandatory update flag](https://learn.microsoft.com/en-us/windows/apps/package-and-deploy/package-updates-from-store#mandatory-package-updates).
 
 ## Managed controls

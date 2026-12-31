@@ -107,7 +107,7 @@ Bright: --
 
 Install or update Display Dimmer from the Microsoft Store, then start Display Dimmer from the Start menu or tray.
 
-Open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
+Open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, and turn on Local automation.
 
 Open PowerShell and confirm the Display Dimmer command-line tool is available:
 

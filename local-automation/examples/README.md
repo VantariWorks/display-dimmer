@@ -17,7 +17,7 @@ requirements below still apply to these examples.
 - Display Dimmer running.
 - Display Dimmer Pro.
 - Local automation enabled in Display Dimmer:
-  Settings > General > Advanced > Local automation
+  Settings > General > Behavior > Advanced > Local automation
 - `DisplayDimmer.Cli.exe` is available from PowerShell.
 
 Check that the CLI is available:

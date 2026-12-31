@@ -8,9 +8,9 @@ Display Dimmer 2.2.12 adds saved preset listing and recall to API revision **1.2
 
 Display Dimmer 2.2.11 introduced conditional brightness automation resume in API revision **1.2** (`resume-automation` capability); 2.2.12 retains it. It lets a temporary brightness controller release a manual schedule/app-rule interruption without writing a stale pre-override level. Cooperative named-source brightness handoff to schedules and app rules was already available in 2.2.10; it is a separate, pre-existing contract.
 
-Display Dimmer for Windows 2.2.22 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
+Display Dimmer for Windows 2.2.23 uses wire API **1**, revision **1.2**. Check the running app’s capabilities before using a command. The API revision alone cannot tell you which automation behavior is available.
 
-In 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
+Since 2.2.22, Triggers can also control contrast and color temperature. Schedule and app-rule flags do not identify active or paused Triggers. Configure Triggers, WMI and **Hardware + software** in Settings. The CLI has no switch to enable those modes.
 
 Since **2.2.15**, manual brightness, contrast and temperature commands hold only the level they change in an active schedule or app rule. Other included levels continue running. Preset recall holds its included levels and leaves omitted levels under their existing automation or manual control. Earlier app versions can pause an entire brightness-containing rule after a manual brightness change; the unchanged API revision is not a way to detect this difference.
 
@@ -54,7 +54,7 @@ For scripts that need an executable path, resolve the installed command:
 $cliPath = (Get-Command DisplayDimmer.Cli.exe -ErrorAction Stop).Source
 ```
 
-For display control, use the CLI from the same Display Dimmer version that is currently running. For display commands the CLI is only a client; the running app owns the Local automation server and response shape. Local automation is opt-in from Display Dimmer > Settings > General > Advanced > Local automation and requires Display Dimmer Pro.
+For display control, use the CLI from the same Display Dimmer version that is currently running. For display commands the CLI is only a client; the running app owns the Local automation server and response shape. Local automation is opt-in from Display Dimmer > Settings > General > Behavior > Advanced > Local automation and requires Display Dimmer Pro.
 
 The WPF app can parse the same arguments internally, but the console companion is the right entry point for scripts because it provides normal stdout, stderr, and exit codes.
 
@@ -62,8 +62,8 @@ The WPF app can parse the same arguments internally, but the console companion i
 
 `DisplayDimmer.Cli.exe --activate-license --license-key-stdin --silent` activates
 a direct Windows Pro key without starting the app or
-requiring Pro or Local automation. In 2.2.22 the same command accepts keys from
-Stripe, PayPal and eligible legacy Lemon Squeezy purchases.
+requiring Pro or Local automation. Stripe and PayPal keys require 2.2.19 or later.
+The command supports legacy Lemon Squeezy keys from 2.2.12 onward.
 Supply one key line through redirected stdin,
 then close input; input is bounded to 512 characters with a 10-second deadline.
 Use `--json` instead of `--silent` for a structured result. Convenience forms
@@ -91,7 +91,7 @@ The activation `--json` result has this shape (example: a new activation):
 {"provider":"lemonsqueezy","scope":"currentUser","outcome":"activated","success":true,"exitCode":0,"restartRequired":true}
 ```
 
-In 2.2.22, `provider` still returns `"lemonsqueezy"` for compatibility, even for
+For compatibility, `provider` returns `"lemonsqueezy"` even for
 keys purchased through Stripe or PayPal. Use `exitCode`, `success` and `outcome`
 to check activation. The purchase receipt identifies the payment method.
 
@@ -122,7 +122,7 @@ for a secret-safe PowerShell helper, account scope and central fleet staggering.
 
 ## Quick Start
 
-Install or update Display Dimmer from the Microsoft Store, then start Display Dimmer from the Start menu or tray. Open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, and turn on **Local automation**.
+Install or update Display Dimmer from the Microsoft Store, then start Display Dimmer from the Start menu or tray. Open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, and turn on **Local automation**.
 
 Open PowerShell and set a `$cli` variable for the command:
 
@@ -212,7 +212,7 @@ For a temporary script override, use the stable physical display target ID retur
 
 This differs from the pre-existing named-source handoff: `--set-brightness ... --source <name>` without `--save` stands down when a schedule or app rule owns brightness and remembers a fresh external value for later handoff. Contrast-only and temperature-only rules leave brightness available. From 2.2.13 onward, an active unsuppressed Trigger also owns brightness and blocks a cooperative write. Cooperative updates do not clear existing manual interruptions. The 2.2.10 app supports that cooperative handoff, but its CLI cannot explicitly release a manual brightness interruption.
 
-`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. In 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
+`--resume-automation` checks the expected brightness. It can also release manual contrast holds on the targeted schedules and app rules, and manual Trigger interruptions. Only use it when you intend those changes. For temperature alone, use `--resume-temperature`. Since 2.2.22, a manual temperature resume also clears the current Trigger’s temperature pause on the target.
 
 Only use `--resume-automation` after recording that the target was *not already interrupted* before your temporary override. The level comparison protects against a different later level, but cannot distinguish another manual action that happened to choose the same percentage. A newer manual action at that same percentage is an unresolved ambiguity; automation clients should avoid blindly releasing another user's intervention.
 
@@ -601,7 +601,7 @@ From 2.2.13 onward, disable all Triggers that can target this display before cap
 
 This recipe requires DDC/CI hardware brightness VCP `0x10`; it is not a WMI laptop-backlight recipe. The CLI does not provide WMI enable, capture, or restore commands.
 
-This deliberately combines raw monitor hardware brightness with Display Dimmer gamma dimming. VCP `0x10` values are monitor-specific and are not necessarily percentages. The pattern requires Display Dimmer > Settings > General > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off, and the script must capture enough state to restore both layers. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious copy-paste commands, validation, and restore behavior.
+This deliberately combines raw monitor hardware brightness with Display Dimmer gamma dimming. VCP `0x10` values are monitor-specific and are not necessarily percentages. The pattern requires Display Dimmer > Settings > General > Behavior > **Restore hardware brightness on exit (DDC/CI and WMI)** to be turned off, and the script must capture enough state to restore both layers. See [Automation Recipes](../examples/automation-recipes/README.md#extra-dark-dimming) for cautious copy-paste commands, validation, and restore behavior.
 
 Normal `--set-contrast` stays on Display Dimmer's software/gamma contrast path. It does not change the monitor's hardware OSD contrast setting.
 
@@ -1257,7 +1257,7 @@ Check the installed command path:
 (Get-Command DisplayDimmer.Cli.exe -ErrorAction Stop).Source
 ```
 
-If this fails, check Windows app execution aliases or open Display Dimmer > Settings > General > Advanced > Local automation and copy a command from the Local automation window.
+If this fails, check Windows app execution aliases or open Display Dimmer > Settings > General > Behavior > Advanced > Local automation and copy a command from the Local automation window.
 
 ### Display Dimmer is not running
 
@@ -1288,7 +1288,7 @@ Representative JSON output (message shortened):
 
 This is a CLI-generated error, so there is no server `apiRevision` or `capabilities`. The `message` may append a transport error detail; scripts should use `exitCode` and `errorCode` instead of matching that text.
 
-Start Display Dimmer from the Start menu or tray, open Display Dimmer > Settings > General > Advanced > Local automation, unlock Pro if prompted, turn on **Local automation**, then run the CLI command again.
+Start Display Dimmer from the Start menu or tray, open Display Dimmer > Settings > General > Behavior > Advanced > Local automation, unlock Pro if prompted, turn on **Local automation**, then run the CLI command again.
 
 If this happens from Task Scheduler but not from a normal PowerShell window, the task is probably running in the wrong user/session. Run the task as the same Windows user as Display Dimmer and use "Run only when user is logged on".
 

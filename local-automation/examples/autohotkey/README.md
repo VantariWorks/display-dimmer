@@ -37,8 +37,8 @@ Then replace `primary` with the stable `dd_...` target ID for that display.
 - `Ctrl+Alt+1`: set brightness to 25.
 - `Ctrl+Alt+2`: set brightness to 50.
 - `Ctrl+Alt+3`: set brightness to 75.
-- `Ctrl+Alt+0`: set brightness to 0.
-- `Ctrl+Alt+G`: set software/gamma brightness to 0.
+- `Ctrl+Alt+0`: set brightness to 0 using the current dimming method.
+- `Ctrl+Alt+G`: switch to software dimming and set brightness to 0. This turns off DDC/CI or WMI hardware brightness even without `--save`. Use `Ctrl+Alt+0` to keep the current method. To restore hardware brightness, open **Settings → Displays** and enable it for the target display.
 - `Ctrl+Alt+D`: enable DDC/CI for the target display.
 - `Ctrl+Alt+Shift+D`: disable DDC/CI for the target display.
 - `Ctrl+Alt+L`: open a console and list display targets.

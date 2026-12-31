@@ -148,6 +148,12 @@ The running Display Dimmer app expands the linked group to its currently connect
 
 ### Force Software/Gamma Dimming
 
+Both forced-mode examples change the display’s dimming method. Setting
+`--brightness-mode` to `gamma`, `software` or `ddc` can turn off WMI even
+without `--save`. Omit `--brightness-mode` and its value to keep the current
+method. To restore WMI, enable **Use hardware brightness (WMI)** for the
+display in **Settings → Displays**.
+
 Program:
 
 ```text
@@ -160,7 +166,7 @@ Arguments:
 --set-brightness 0 --brightness-mode gamma --target dd_your_stable_id --source cli
 ```
 
-Use this only when you intentionally want Display Dimmer to switch that display away from DDC/CI and use the software/gamma brightness route.
+This switches the target to software dimming and turns off DDC/CI.
 
 ### Force DDC/CI Brightness
 
@@ -176,7 +182,7 @@ Arguments:
 --set-brightness 70 --brightness-mode ddc --target dd_your_stable_id --source cli
 ```
 
-Use this only when you intentionally want Display Dimmer to enable DDC/CI for that display first.
+Use this only for a compatible DDC/CI display. It can turn off WMI even without `--save`.
 
 ### Recall A Saved Preset
 
